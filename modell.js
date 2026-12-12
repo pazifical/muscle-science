@@ -172,6 +172,7 @@
     const { F, rm, L, len } = state();
     const fig = ex.figure(len);
     const cv = $("chart"), ctx = cv.getContext("2d");
+    if (!ctx) return; // e.g. headless without canvas support
     const W = cv.width, H = cv.height;
     const padL = 56, padR = 14, padT = 14, padB = 34;
     const iw = W - padL - padR, ih = H - padT - padB;
@@ -296,14 +297,14 @@
     let dir = 1, last = performance.now();
     const dur = 4000;
     function step(now) {
+      animId = requestAnimationFrame(step); // schedule first so a render error can't kill the loop
       const dt = (now - last) / dur * (ex.thetaMax - ex.thetaMin);
       last = now;
       let v = parseFloat(s.value) + dir * dt;
       if (v >= ex.thetaMax) { v = ex.thetaMax; dir = -1; }
       if (v <= ex.thetaMin) { v = ex.thetaMin; dir = 1; }
       s.value = v;
-      render();
-      animId = requestAnimationFrame(step);
+      try { render(); } catch (e) { console.error(e); stopAnim(); }
     }
     animId = requestAnimationFrame(step);
   });
