@@ -87,7 +87,8 @@ window.EXERCISE = {
         { ...shoulder, w: 9, c: "#7d8698", trap: { bottom: 40, top: 52 } }, // Torso
         { ...head, w: 9 }
       ],
-      staticSegments: [{ a: shoulder, b: elbow, w: 9 }],
+      staticSegments: [{ a: shoulder, b: elbow, w: 9, trap: { bottom: 22, top: 14 } }], // Oberarm: oben dicker
+      movingTrap: { bottom: 14, top: 11 },  // Unterarm: am Ellenbogen dicker
       joints: { ankle, knee, hip, shoulder, head, elbow }
     };
   },

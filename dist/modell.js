@@ -78,6 +78,14 @@
     el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: color, "stroke-width": width, "stroke-dasharray": dash || "", "marker-end": "url(#" + color.replace("#", "") + "head)" });
   }
 
+  // trapezoid between points a and b: width `bottom` at a, `top` at b
+  function trapPoints(a, b, bottom, top) {
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const hb = bottom / 2, ht = top / 2;
+    return `${a.x + nx * hb},${a.y + ny * hb} ${a.x - nx * hb},${a.y - ny * hb} ${b.x - nx * ht},${b.y - ny * ht} ${b.x + nx * ht},${b.y + ny * ht}`;
+  }
+
   function drawFigure(fig) {
     // ground
     el("line", { x1: -320, y1: 0, x2: 320, y2: 0, stroke: "#2a2f3a", "stroke-width": 2 });
@@ -89,12 +97,8 @@
       const c = chain[i + 1].c || "#e6e9ef";
       if (chain[i + 1].trap) {
         // tapered segment as filled trapezoid (width at a -> width at b)
-        const a = pts[i], b = pts[i + 1];
-        const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-        const nx = -dy / len, ny = dx / len;
-        const hb = chain[i + 1].trap.bottom / 2, ht = chain[i + 1].trap.top / 2;
         el("polygon", {
-          points: `${a.x + nx * hb},${a.y + ny * hb} ${a.x - nx * hb},${a.y - ny * hb} ${b.x - nx * ht},${b.y - ny * ht} ${b.x + nx * ht},${b.y + ny * ht}`,
+          points: trapPoints(pts[i], pts[i + 1], chain[i + 1].trap.bottom, chain[i + 1].trap.top),
           fill: c, stroke: "none"
         });
       } else {
@@ -111,7 +115,11 @@
     // extra static segments (e.g. upper arm): {a, b, w}
     (fig.staticSegments || []).forEach(seg => {
       const a = P(seg.a), b = P(seg.b), w = seg.w || 9;
-      el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#e6e9ef", "stroke-width": w, "stroke-linecap": "round" });
+      if (seg.trap) {
+        el("polygon", { points: trapPoints(a, b, seg.trap.bottom, seg.trap.top), fill: "#e6e9ef", stroke: "none" });
+      } else {
+        el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#e6e9ef", "stroke-width": w, "stroke-linecap": "round" });
+      }
       el("circle", { cx: b.x, cy: b.y, r: Math.max(5, w / 2), fill: "#4da3ff" });
     });
   }
@@ -143,8 +151,12 @@
     el("circle", { cx: pulley.x, cy: pulley.y, r: 8, fill: "#0f1115", stroke: "#7ee081", "stroke-width": 2 });
     el("text", { x: pulley.x + 12, y: pulley.y + 4, fill: "#9aa3b2", "font-size": 12 }).textContent = "pulley";
 
-    // moving bone (pivot → hand)
-    el("line", { x1: jointP.x, y1: jointP.y, x2: hand.x, y2: hand.y, stroke: "#e6e9ef", "stroke-width": 9, "stroke-linecap": "round" });
+    // moving bone (pivot → hand), optionally tapered
+    if (ex.movingTrap) {
+      el("polygon", { points: trapPoints(jointP, hand, ex.movingTrap.bottom, ex.movingTrap.top), fill: "#e6e9ef", stroke: "none" });
+    } else {
+      el("line", { x1: jointP.x, y1: jointP.y, x2: hand.x, y2: hand.y, stroke: "#e6e9ef", "stroke-width": 9, "stroke-linecap": "round" });
+    }
     el("circle", { cx: jointP.x, cy: jointP.y, r: 7, fill: "#4da3ff", stroke: "#0f1115", "stroke-width": 2 });
     el("circle", { cx: hand.x, cy: hand.y, r: 6, fill: "#e6e9ef" });
 
