@@ -149,7 +149,8 @@
     // cable + pulley
     arrow(pulley, hand, "#7ee081", 2, "6 5");
     el("circle", { cx: pulley.x, cy: pulley.y, r: 8, fill: "#0f1115", stroke: "#7ee081", "stroke-width": 2 });
-    el("text", { x: pulley.x + 12, y: pulley.y + 4, fill: "#9aa3b2", "font-size": 12 }).textContent = "pulley";
+    el("text", { x: pulley.x + 12, y: pulley.y + 4, fill: "#9aa3b2", "font-size": 12 })
+      .textContent = "pulley  x=" + (ex.pulley.x * 100).toFixed(0) + " cm  y=" + (ex.pulley.y * 100).toFixed(0) + " cm";
 
     // moving bone (pivot → hand), optionally tapered
     if (ex.movingTrap) {
@@ -198,6 +199,8 @@
     $("roMuscle").textContent = Math.round(Math.abs(m.Fm)) + " N";
     $("roDir").textContent = m.Fm >= 0 ? "pull" : "push";
     $("roMuscle").style.color = $("roDir").style.color = m.Fm >= 0 ? "var(--muscle)" : "var(--force)";
+    $("roPulleyY").textContent = (ex.pulley.y * 100).toFixed(0) + " cm";
+    $("roPulleyX").textContent = (ex.pulley.x * 100).toFixed(0) + " cm";
   }
 
   // ---------- Force-over-movement chart ----------
