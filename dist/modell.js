@@ -106,6 +106,7 @@
       }
       el("circle", { cx: pts[i + 1].x, cy: pts[i + 1].y, r: Math.max(5, w / 2), fill: "#4da3ff" });
     }
+    el("circle", { cx: pts[0].x, cy: pts[0].y, r: Math.max(5, (chain[0].w || 9) / 2), fill: "#4da3ff" }); // ankle joint
     // foot on the ground (ankle joint sits ~10 cm above it)
     const ankle = pts[0];
     el("line", { x1: ankle.x, y1: 0, x2: ankle.x + 0.09 * PX, y2: 0, stroke: "#e6e9ef", "stroke-width": 10, "stroke-linecap": "round" });
