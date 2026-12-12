@@ -115,11 +115,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
     align-items: flex-start;
   }
   h1 { font-size: 1.2rem; }
-  .back, h1, .controls { flex: 0 0 100%; }
+  .back, h1, body > .controls { flex: 0 0 100%; }
   .back { order: 1; } h1 { order: 2; }
-  .controls { order: 3; }
+  body > .controls { order: 3; }
   #sceneCard { order: 4; } #chartCard { order: 5; }
-  .controls {
+  body > .controls {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
