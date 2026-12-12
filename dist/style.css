@@ -58,9 +58,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px;
-  overflow-x: auto; /* Diagramme scrollen horizontal statt zu schrumpfen */
 }
-.card svg, .card canvas { width: 100%; height: auto; display: block; min-width: 480px; }
+.card svg, .card canvas { width: 100%; height: auto; display: block; }
 
 .readouts {
   display: grid;
@@ -120,8 +119,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   button.primary { padding: 6px 10px; }
   input[type="range"] { width: 220px; }
   .stage { flex-direction: row; flex-wrap: wrap; width: min(1060px, 100%); gap: 16px; }
-  .card { flex: 1 1 420px; overflow-x: visible; padding: 12px; }
-  .card svg, .card canvas { min-width: 0; }
+  .card { flex: 1 1 420px; padding: 12px; }
   .readouts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .overview { width: min(760px, 100%); gap: 16px; }
 }
