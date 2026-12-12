@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cable Curl — force curve</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="back" href="index.html">← Overview</a>
+<h1>🦾 Cable Curl (Biceps)</h1>
+
+<div class="controls">
+  <label>Movement angle θ: <span id="thetaVal">30°</span>
+    <input type="range" id="theta" min="5" max="150" value="30" step="1">
+  </label>
+  <label>Weight (cable) [kg]: <span id="massVal">20 kg</span>
+    <input type="range" id="mass" min="2" max="60" value="20" step="1">
+  </label>
+  <label>Muscle lever arm r<sub>muscle</sub> [cm]
+    <input type="number" id="lenRm" min="1" max="10" step="0.1" value="4.5" style="width:70px">
+  </label>
+  <button class="primary" id="play">▶ Play movement</button>
+</div>
+
+<div class="controls" id="bodyControls"></div>
+<div class="controls" id="pulleyControls"></div>
+
+<div class="stage">
+  <div class="card">
+    <h2>Free-body diagram — forces &amp; levers</h2>
+    <svg id="scene" viewBox="-360 -1000 720 1140"></svg>
+    <div class="legend">
+      <span class="l-cable">cable direction</span>
+      <span class="l-force">force at handle (F)</span>
+      <span class="l-muscle">muscle force (F<sub>muscle</sub>)</span>
+    </div>
+    <div class="readouts">
+      <div class="ro"><span class="lbl">Angle θ</span><b id="roTheta">–</b></div>
+      <div class="ro"><span class="lbl">Cable–bone angle β</span><b id="roBeta">–</b></div>
+      <div class="ro"><span class="lbl">Lever arm r = L·sin β</span><b id="roLever">–</b></div>
+      <div class="ro"><span class="lbl">Torque M = F·r</span><b id="roTorque">–</b></div>
+      <div class="ro"><span class="lbl">Muscle force F<sub>muscle</sub> = M / r<sub>muscle</sub></span><b id="roMuscle">–</b></div>
+      <div class="ro"><span class="lbl">Direction</span><b id="roDir">–</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Muscle force over the full movement (pull above, push below the zero line)</h2>
+    <canvas id="chart" width="520" height="380"></canvas>
+  </div>
+</div>
+
+<script>
+// Exercise config: cable curl at a low pulley, rotation about the elbow.
+window.EXERCISE = {
+  label: "Cable Curl (Biceps)",
+  boneKey: "forearm",       // which body input drives the moving bone
+  pivot: "elbow",           // rotation joint
+  sign: -1,                 // makes muscle "pull" torque positive
+  zeroDown: true,           // θ = 0°: forearm hangs straight down
+  rm: 0.045,                // biceps lever arm at the elbow [m]
+  thetaMin: 5, thetaMax: 150, theta0: 30,
+  pulley: { x: 0.45, y: 0.40 },  // low pulley in front of the body [m]
+  body: [
+    { key: "shin",     label: "Shin",               def: 45 },
+    { key: "thigh",    label: "Thigh",              def: 45 },
+    { key: "torso",    label: "Torso (hip–shoulder)", def: 50 },
+    { key: "upperArm", label: "Upper arm",          def: 34 },
+    { key: "forearm",  label: "Forearm",            def: 34 }
+  ],
+  // builds all joint positions from the body lengths
+  figure: len => {
+    const ankle    = { x: 0, y: 0.10 };
+    const knee     = { x: 0, y: ankle.y + len.shin };
+    const hip      = { x: 0, y: knee.y + len.thigh };
+    const shoulder = { x: 0, y: hip.y + len.torso };
+    const head     = { x: 0, y: shoulder.y + 0.25 };
+    const elbow    = { x: 0, y: shoulder.y - len.upperArm };
+    return {
+      chain: [ankle, knee, hip, shoulder, head],
+      staticSegments: [[shoulder, elbow]],
+      joints: { ankle, knee, hip, shoulder, head, elbow }
+    };
+  },
+  // hand position relative to world origin for angle θ and forearm length L
+  handAt: (th, J, L) => ({ x: J.elbow.x + L * Math.sin(th), y: J.elbow.y - L * Math.cos(th) })
+};
+</script>
+<script src="modell.js"></script>
+</body>
+</html>

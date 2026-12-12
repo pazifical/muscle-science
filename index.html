@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength training force curves — overview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="overview">
+  <h1>💪 Force curves in strength training — interactive statics</h1>
+
+  <div class="card">
+    <h2>Model</h2>
+    <p style="color:var(--muted); font-size:0.9rem; line-height:1.6;">
+      Each exercise is modeled as a pivot joint with levers. The muscle force follows
+      from the torque of the external force (cable/weight) divided by the (small)
+      lever arm of the muscle at the joint:
+    </p>
+    <div class="formula">
+      Force components:&nbsp;&nbsp;F<sub>x</sub> = F · cos α,&nbsp; F<sub>y</sub> = F · sin α<br>
+      Joint torque:&nbsp;&nbsp;M = r × F = F · L · sin β<br>
+      Lever arm:&nbsp;&nbsp;r = L · sin β&nbsp;&nbsp;(perpendicular from joint to line of force)<br>
+      Muscle force:&nbsp;&nbsp;F<sub>muscle</sub> = M / r<sub>muscle</sub>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Exercises</h2>
+    <div class="exlist">
+      <a href="cable-curl.html">Cable Curl (Biceps)
+        <small>Pivot at the elbow, cable from an adjustable pulley — shows why the curl feels hardest mid-movement.</small>
+      </a>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:0.8rem;">
+    Pure static site (HTML/CSS/JS, no backend) — runs locally by double-click and later on GitHub Pages.
+  </p>
+</div>
+</body>
+</html>
