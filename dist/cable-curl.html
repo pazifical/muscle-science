@@ -79,12 +79,12 @@ window.EXERCISE = {
     const head     = { x: 0, y: shoulder.y + 0.10 }; // Hals ~10 cm
     const elbow    = { x: 0, y: shoulder.y - len.upperArm };
     return {
-      // uniform stick-figure limbs; c = optional color (torso darker)
+      // trap = tapered trapezoid segment {width at lower joint, width at upper joint}
       chain: [
         { ...ankle, w: 9 },
-        { ...knee, w: 9 },
-        { ...hip, w: 9 },
-        { ...shoulder, w: 9, c: "#7d8698", torso: { bottom: 80, top: 105 } },
+        { ...knee, w: 9, trap: { bottom: 28, top: 18 } },   // Unterschenkel
+        { ...hip, w: 9, trap: { bottom: 46, top: 30 } },    // Oberschenkel
+        { ...shoulder, w: 9, c: "#7d8698", trap: { bottom: 40, top: 52 } }, // Torso
         { ...head, w: 9 }
       ],
       staticSegments: [{ a: shoulder, b: elbow, w: 9 }],

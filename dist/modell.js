@@ -87,12 +87,12 @@
     for (let i = 0; i < pts.length - 1; i++) {
       const w = chain[i + 1].w || 9;
       const c = chain[i + 1].c || "#e6e9ef";
-      if (chain[i + 1].torso) {
-        // torso as a filled trapezoid (hip width -> shoulder width)
+      if (chain[i + 1].trap) {
+        // tapered segment as filled trapezoid (width at a -> width at b)
         const a = pts[i], b = pts[i + 1];
         const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
         const nx = -dy / len, ny = dx / len;
-        const hb = chain[i + 1].torso.bottom / 2, ht = chain[i + 1].torso.top / 2;
+        const hb = chain[i + 1].trap.bottom / 2, ht = chain[i + 1].trap.top / 2;
         el("polygon", {
           points: `${a.x + nx * hb},${a.y + ny * hb} ${a.x - nx * hb},${a.y - ny * hb} ${b.x - nx * ht},${b.y - ny * ht} ${b.x + nx * ht},${b.y + ny * ht}`,
           fill: c, stroke: "none"
