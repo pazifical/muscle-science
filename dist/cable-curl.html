@@ -74,7 +74,7 @@ window.EXERCISE = {
     const knee     = { x: 0, y: ankle.y + len.shin };
     const hip      = { x: 0, y: knee.y + len.thigh };
     const shoulder = { x: 0, y: hip.y + len.torso };
-    const head     = { x: 0, y: shoulder.y + 0.25 };
+    const head     = { x: 0, y: shoulder.y + 0.10 }; // Hals ~10 cm
     const elbow    = { x: 0, y: shoulder.y - len.upperArm };
     return {
       chain: [ankle, knee, hip, shoulder, head],
