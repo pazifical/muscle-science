@@ -107,9 +107,12 @@
       el("circle", { cx: pts[i + 1].x, cy: pts[i + 1].y, r: Math.max(5, w / 2), fill: "#4da3ff" });
     }
     el("circle", { cx: pts[0].x, cy: pts[0].y, r: Math.max(5, (chain[0].w || 9) / 2), fill: "#4da3ff" }); // ankle joint
-    // foot on the ground (ankle joint sits ~10 cm above it)
+    // foot as a triangle: apex at the ankle (top of the shin), base on the ground
     const ankle = pts[0];
-    el("line", { x1: ankle.x, y1: 0, x2: ankle.x + 0.09 * PX, y2: 0, stroke: "#e6e9ef", "stroke-width": 10, "stroke-linecap": "round" });
+    el("polygon", {
+      points: `${ankle.x},${ankle.y} ${ankle.x + 0.12 * PX},0 ${ankle.x - 0.03 * PX},0`,
+      fill: "#e6e9ef", stroke: "none"
+    });
     // head: filled circle at the head joint, radius ~9 cm
     const head = pts[pts.length - 1];
     el("circle", { cx: head.x, cy: head.y, r: 0.09 * PX, fill: "#e6e9ef" });
