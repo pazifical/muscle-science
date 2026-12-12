@@ -10,6 +10,8 @@
   --cable: #7ee081;
 }
 * { box-sizing: border-box; }
+
+/* ---------- Base: mobile first ---------- */
 body {
   margin: 0;
   background: var(--bg);
@@ -18,63 +20,56 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16px;
-  gap: 16px;
+  padding: 8px;
+  gap: 12px;
 }
-h1 { font-size: 1.2rem; margin: 0; font-weight: 600; }
+h1 { font-size: 1.1rem; margin: 0; font-weight: 600; }
 h2 { font-size: 0.9rem; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .back { font-size: 0.85rem; }
+
 .controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 12px 16px;
-  width: min(1060px, 100%);
+  padding: 10px 12px;
+  width: 100%;
 }
-.controls label { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.controls label { font-size: 0.9rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; width: 100%; }
 select, button, input[type="number"] {
   background: #0f1115;
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 6px 10px;
-  font-size: 0.9rem;
+  padding: 8px 10px;
+  font-size: 1rem;
 }
-button.primary { background: var(--accent); border-color: var(--accent); color: #06121f; font-weight: 600; cursor: pointer; }
-input[type="range"] { width: 220px; accent-color: var(--accent); }
-.stage {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  width: min(1060px, 100%);
-}
+button.primary { background: var(--accent); border-color: var(--accent); color: #06121f; font-weight: 600; cursor: pointer; padding: 10px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+.stage { display: flex; flex-direction: column; gap: 12px; width: 100%; }
 .card {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 12px;
-  flex: 1 1 420px;
+  padding: 10px;
+  overflow-x: auto; /* Diagramme scrollen horizontal statt zu schrumpfen */
 }
-svg, canvas { width: 100%; height: auto; display: block; }
+.card svg, .card canvas { width: 100%; height: auto; display: block; min-width: 480px; }
+
 .readouts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-top: 8px;
   font-size: 0.85rem;
 }
-.readouts .ro {
-  background: #0f1115;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 6px 10px;
-}
+.readouts .ro { background: #0f1115; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
 .readouts .ro b { display: block; font-size: 1rem; }
 .ro .lbl { color: var(--muted); }
 .legend { display: flex; gap: 16px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; margin-top: 6px; }
@@ -84,16 +79,16 @@ svg, canvas { width: 100%; height: auto; display: block; }
 .l-muscle::before { color: var(--muscle); }
 
 /* Übersichtsseite */
-.overview { width: min(760px, 100%); display: flex; flex-direction: column; gap: 16px; }
-.overview .card { flex: none; }
+.overview { width: 100%; display: flex; flex-direction: column; gap: 12px; }
 .formula {
   background: #0f1115;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px 14px;
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.7;
+  overflow-x: auto;
 }
 .exlist { display: flex; flex-direction: column; gap: 10px; }
 .exlist a {
@@ -108,14 +103,25 @@ svg, canvas { width: 100%; height: auto; display: block; }
 .exlist a:hover { border-color: var(--accent); text-decoration: none; }
 .exlist a small { display: block; color: var(--muted); margin-top: 4px; font-size: 0.82rem; }
 
-/* Smartphone: lieber horizontal scrollen als alles zusammenschrumpfen */
-@media (max-width: 640px) {
-  body { padding: 8px; }
-  .controls { flex-direction: column; align-items: stretch; }
-  .controls label { width: 100%; }
-  input[type="range"] { width: 100%; }
-  .card { overflow-x: auto; }
-  .card svg { min-width: 480px; }
-  .card canvas { min-width: 480px; }
-  .readouts { grid-template-columns: 1fr 1fr; }
+/* ---------- Desktop ---------- */
+@media (min-width: 700px) {
+  body { padding: 16px; gap: 16px; }
+  h1 { font-size: 1.2rem; }
+  .controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: min(1060px, 100%);
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  .controls label { width: auto; font-size: 0.85rem; }
+  select, button, input[type="number"] { padding: 6px 10px; font-size: 0.9rem; }
+  button.primary { padding: 6px 10px; }
+  input[type="range"] { width: 220px; }
+  .stage { flex-direction: row; flex-wrap: wrap; width: min(1060px, 100%); gap: 16px; }
+  .card { flex: 1 1 420px; overflow-x: visible; padding: 12px; }
+  .card svg, .card canvas { min-width: 0; }
+  .readouts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .overview { width: min(760px, 100%); gap: 16px; }
 }
