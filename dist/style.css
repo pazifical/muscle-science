@@ -107,3 +107,15 @@ svg, canvas { width: 100%; height: auto; display: block; }
 }
 .exlist a:hover { border-color: var(--accent); text-decoration: none; }
 .exlist a small { display: block; color: var(--muted); margin-top: 4px; font-size: 0.82rem; }
+
+/* Smartphone: lieber horizontal scrollen als alles zusammenschrumpfen */
+@media (max-width: 640px) {
+  body { padding: 8px; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .controls label { width: 100%; }
+  input[type="range"] { width: 100%; }
+  .card { overflow-x: auto; }
+  .card svg { min-width: 480px; }
+  .card canvas { min-width: 480px; }
+  .readouts { grid-template-columns: 1fr 1fr; }
+}
