@@ -92,7 +92,7 @@
     }
     // foot at the ankle
     const ankle = pts[0];
-    el("line", { x1: ankle.x, y1: ankle.y, x2: ankle.x + 0.09 * PX, y2: ankle.y, stroke: "#e6e9ef", "stroke-width": 8, "stroke-linecap": "round" });
+    el("line", { x1: ankle.x, y1: ankle.y, x2: ankle.x + 0.09 * PX, y2: ankle.y, stroke: "#e6e9ef", "stroke-width": 6, "stroke-linecap": "round" });
     // head: filled circle at the head joint, radius ~9 cm
     const head = pts[pts.length - 1];
     el("circle", { cx: head.x, cy: head.y, r: 0.09 * PX, fill: "#e6e9ef" });
@@ -132,7 +132,7 @@
     el("text", { x: pulley.x + 12, y: pulley.y + 4, fill: "#9aa3b2", "font-size": 12 }).textContent = "pulley";
 
     // moving bone (pivot → hand)
-    el("line", { x1: jointP.x, y1: jointP.y, x2: hand.x, y2: hand.y, stroke: "#e6e9ef", "stroke-width": 11, "stroke-linecap": "round" });
+    el("line", { x1: jointP.x, y1: jointP.y, x2: hand.x, y2: hand.y, stroke: "#e6e9ef", "stroke-width": 9, "stroke-linecap": "round" });
     el("circle", { cx: jointP.x, cy: jointP.y, r: 7, fill: "#4da3ff", stroke: "#0f1115", "stroke-width": 2 });
     el("circle", { cx: hand.x, cy: hand.y, r: 6, fill: "#e6e9ef" });
 

@@ -79,15 +79,15 @@ window.EXERCISE = {
     const head     = { x: 0, y: shoulder.y + 0.10 }; // Hals ~10 cm
     const elbow    = { x: 0, y: shoulder.y - len.upperArm };
     return {
-      // w = segment width in px, c = optional color (torso darker than limbs)
+      // uniform stick-figure limbs; c = optional color (torso darker)
       chain: [
-        { ...ankle, w: 13 },
-        { ...knee, w: 17 },
-        { ...hip, w: 30 },
-        { ...shoulder, w: 30, c: "#7d8698" },
-        { ...head, w: 10 }
+        { ...ankle, w: 9 },
+        { ...knee, w: 9 },
+        { ...hip, w: 9 },
+        { ...shoulder, w: 9, c: "#7d8698" },
+        { ...head, w: 9 }
       ],
-      staticSegments: [{ a: shoulder, b: elbow, w: 13 }],
+      staticSegments: [{ a: shoulder, b: elbow, w: 9 }],
       joints: { ankle, knee, hip, shoulder, head, elbow }
     };
   },
