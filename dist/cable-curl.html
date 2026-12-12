@@ -79,12 +79,12 @@ window.EXERCISE = {
     const head     = { x: 0, y: shoulder.y + 0.10 }; // Hals ~10 cm
     const elbow    = { x: 0, y: shoulder.y - len.upperArm };
     return {
-      // w = segment width in px (shin, thigh, torso, neck)
+      // w = segment width in px, c = optional color (torso darker than limbs)
       chain: [
         { ...ankle, w: 13 },
         { ...knee, w: 17 },
         { ...hip, w: 30 },
-        { ...shoulder, w: 30 },
+        { ...shoulder, w: 30, c: "#7d8698" },
         { ...head, w: 10 }
       ],
       staticSegments: [{ a: shoulder, b: elbow, w: 13 }],

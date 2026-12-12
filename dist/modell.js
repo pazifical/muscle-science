@@ -86,7 +86,8 @@
     const pts = chain.map(P);
     for (let i = 0; i < pts.length - 1; i++) {
       const w = chain[i + 1].w || 9;
-      el("line", { x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y, stroke: "#e6e9ef", "stroke-width": w, "stroke-linecap": "round" });
+      const c = chain[i + 1].c || "#e6e9ef";
+      el("line", { x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y, stroke: c, "stroke-width": w, "stroke-linecap": "round" });
       el("circle", { cx: pts[i + 1].x, cy: pts[i + 1].y, r: Math.max(5, w / 2), fill: "#4da3ff" });
     }
     // foot at the ankle
