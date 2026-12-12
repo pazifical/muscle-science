@@ -155,8 +155,8 @@
     const pxCm = (ex.pulley.x * 100).toFixed(0), pyCm = (ex.pulley.y * 100).toFixed(0);
     el("line", { x1: pulley.x, y1: pulley.y, x2: pulley.x, y2: 0, stroke: "#7ee081", "stroke-width": 1, "stroke-dasharray": "5 5" });
     el("line", { x1: pulley.x, y1: pulley.y, x2: 340, y2: pulley.y, stroke: "#7ee081", "stroke-width": 1, "stroke-dasharray": "5 5" });
-    el("text", { x: pulley.x + 6, y: -10, fill: "#7ee081", "font-size": 12 }).textContent = "x = " + pxCm + " cm";
-    el("text", { x: 246, y: pulley.y - 6, fill: "#7ee081", "font-size": 12 }).textContent = "y = " + pyCm + " cm";
+    el("text", { x: pulley.x + 6, y: -10, fill: "#7ee081", "font-size": 12 }).textContent = "z = " + pxCm + " cm";
+    el("text", { x: 246, y: pulley.y - 6, fill: "#7ee081", "font-size": 12 }).textContent = "x = " + pyCm + " cm";
 
     // moving bone (pivot → hand), optionally tapered
     if (ex.movingTrap) {
@@ -205,8 +205,8 @@
     $("roMuscle").textContent = Math.round(Math.abs(m.Fm)) + " N";
     $("roDir").textContent = m.Fm >= 0 ? "pull" : "push";
     $("roMuscle").style.color = $("roDir").style.color = m.Fm >= 0 ? "var(--muscle)" : "var(--force)";
-    $("roPulleyY").textContent = (ex.pulley.y * 100).toFixed(0) + " cm";
-    $("roPulleyX").textContent = (ex.pulley.x * 100).toFixed(0) + " cm";
+    $("roPulleyY").textContent = (ex.pulley.y * 100).toFixed(0) + " cm"; // vertical = x
+    $("roPulleyX").textContent = (ex.pulley.x * 100).toFixed(0) + " cm"; // horizontal = z
   }
 
   // ---------- Force-over-movement chart ----------
