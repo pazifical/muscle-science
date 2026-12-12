@@ -89,7 +89,7 @@
     chain.forEach(p => el("circle", { cx: p.x, cy: p.y, r: 6, fill: "#4da3ff" }));
     // head: circle centered on the head joint, radius ~9 cm
     const head = chain[chain.length - 1];
-    el("circle", { cx: head.x, cy: head.y, r: 0.09 * PX, fill: "none", stroke: "#e6e9ef", "stroke-width": 5 });
+    el("circle", { cx: head.x, cy: head.y, r: 0.09 * PX, fill: "#e6e9ef" });
     // extra static segments (e.g. upper arm for the curl)
     (fig.staticSegments || []).forEach(seg => {
       const a = P(seg[0]), b = P(seg[1]);
