@@ -132,7 +132,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   button.primary { padding: 6px 10px; }
   input[type="range"] { width: 220px; }
   #sceneCard, #chartCard { flex: 1 1 420px; width: auto; padding: 12px; }
-  .card svg { max-height: none; }
   .readouts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .overview { width: min(760px, 100%); gap: 16px; }
 }
