@@ -81,20 +81,25 @@
   function drawFigure(fig) {
     // ground
     el("line", { x1: -320, y1: 0, x2: 320, y2: 0, stroke: "#2a2f3a", "stroke-width": 2 });
-    // body chain (e.g. ankle–knee–hip–shoulder–head)
-    const chain = fig.chain.map(P);
-    for (let i = 0; i < chain.length - 1; i++) {
-      el("line", { x1: chain[i].x, y1: chain[i].y, x2: chain[i + 1].x, y2: chain[i + 1].y, stroke: "#e6e9ef", "stroke-width": 9, "stroke-linecap": "round" });
+    // body chain as capsules: each point {x, y, w}, w = segment width in px
+    const chain = fig.chain;
+    const pts = chain.map(P);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const w = chain[i + 1].w || 9;
+      el("line", { x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y, stroke: "#e6e9ef", "stroke-width": w, "stroke-linecap": "round" });
+      el("circle", { cx: pts[i + 1].x, cy: pts[i + 1].y, r: Math.max(5, w / 2), fill: "#4da3ff" });
     }
-    chain.forEach(p => el("circle", { cx: p.x, cy: p.y, r: 6, fill: "#4da3ff" }));
-    // head: circle centered on the head joint, radius ~9 cm
-    const head = chain[chain.length - 1];
+    // foot at the ankle
+    const ankle = pts[0];
+    el("line", { x1: ankle.x, y1: ankle.y, x2: ankle.x + 0.09 * PX, y2: ankle.y, stroke: "#e6e9ef", "stroke-width": 8, "stroke-linecap": "round" });
+    // head: filled circle at the head joint, radius ~9 cm
+    const head = pts[pts.length - 1];
     el("circle", { cx: head.x, cy: head.y, r: 0.09 * PX, fill: "#e6e9ef" });
-    // extra static segments (e.g. upper arm for the curl)
+    // extra static segments (e.g. upper arm): {a, b, w}
     (fig.staticSegments || []).forEach(seg => {
-      const a = P(seg[0]), b = P(seg[1]);
-      el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#e6e9ef", "stroke-width": 9, "stroke-linecap": "round" });
-      el("circle", { cx: b.x, cy: b.y, r: 6, fill: "#4da3ff" });
+      const a = P(seg.a), b = P(seg.b), w = seg.w || 9;
+      el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#e6e9ef", "stroke-width": w, "stroke-linecap": "round" });
+      el("circle", { cx: b.x, cy: b.y, r: Math.max(5, w / 2), fill: "#4da3ff" });
     });
   }
 
@@ -126,7 +131,7 @@
     el("text", { x: pulley.x + 12, y: pulley.y + 4, fill: "#9aa3b2", "font-size": 12 }).textContent = "pulley";
 
     // moving bone (pivot → hand)
-    el("line", { x1: jointP.x, y1: jointP.y, x2: hand.x, y2: hand.y, stroke: "#e6e9ef", "stroke-width": 9, "stroke-linecap": "round" });
+    el("line", { x1: jointP.x, y1: jointP.y, x2: hand.x, y2: hand.y, stroke: "#e6e9ef", "stroke-width": 11, "stroke-linecap": "round" });
     el("circle", { cx: jointP.x, cy: jointP.y, r: 7, fill: "#4da3ff", stroke: "#0f1115", "stroke-width": 2 });
     el("circle", { cx: hand.x, cy: hand.y, r: 6, fill: "#e6e9ef" });
 
