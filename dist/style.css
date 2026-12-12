@@ -52,14 +52,16 @@ select, button, input[type="number"] {
 button.primary { background: var(--accent); border-color: var(--accent); color: #06121f; font-weight: 600; cursor: pointer; padding: 10px; }
 input[type="range"] { width: 100%; accent-color: var(--accent); }
 
-.stage { display: flex; flex-direction: column; gap: 12px; width: 100%; }
 .card {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px;
+  width: 100%;
 }
-.card svg, .card canvas { width: 100%; height: auto; display: block; }
+/* Mobile: Strichmännchen max. 70% der Viewport-Höhe, darunter die Regler */
+.card svg { width: 100%; height: auto; max-height: 70vh; display: block; }
+.card canvas { width: 100%; height: auto; display: block; }
 
 .readouts {
   display: grid;
@@ -104,8 +106,19 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 /* ---------- Desktop ---------- */
 @media (min-width: 700px) {
-  body { padding: 16px; gap: 16px; }
+  body {
+    padding: 16px;
+    gap: 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
   h1 { font-size: 1.2rem; }
+  .back, h1, .controls { flex: 0 0 100%; }
+  .back { order: 1; } h1 { order: 2; }
+  .controls { order: 3; }
+  #sceneCard { order: 4; } #chartCard { order: 5; }
   .controls {
     flex-direction: row;
     flex-wrap: wrap;
@@ -118,8 +131,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   select, button, input[type="number"] { padding: 6px 10px; font-size: 0.9rem; }
   button.primary { padding: 6px 10px; }
   input[type="range"] { width: 220px; }
-  .stage { flex-direction: row; flex-wrap: wrap; width: min(1060px, 100%); gap: 16px; }
-  .card { flex: 1 1 420px; padding: 12px; }
+  #sceneCard, #chartCard { flex: 1 1 420px; width: auto; padding: 12px; }
+  .card svg { max-height: none; }
   .readouts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .overview { width: min(760px, 100%); gap: 16px; }
 }

@@ -11,9 +11,27 @@
 <a class="back" href="index.html">← Overview</a>
 <h1>🦾 Cable Curl (Biceps)</h1>
 
+<div class="card" id="sceneCard">
+  <h2>Free-body diagram — forces &amp; levers</h2>
+  <svg id="scene" viewBox="-80 -1000 420 1140"></svg>
+  <div class="legend">
+    <span class="l-cable">cable direction</span>
+    <span class="l-force">force at handle (F)</span>
+    <span class="l-muscle">muscle force (F<sub>muscle</sub>)</span>
+  </div>
+  <div class="readouts">
+    <div class="ro"><span class="lbl">Angle θ</span><b id="roTheta">–</b></div>
+    <div class="ro"><span class="lbl">Cable–bone angle β</span><b id="roBeta">–</b></div>
+    <div class="ro"><span class="lbl">Lever arm r = L·sin β</span><b id="roLever">–</b></div>
+    <div class="ro"><span class="lbl">Torque M = F·r</span><b id="roTorque">–</b></div>
+    <div class="ro"><span class="lbl">Muscle force F<sub>muscle</sub> = M / r<sub>muscle</sub></span><b id="roMuscle">–</b></div>
+    <div class="ro"><span class="lbl">Direction</span><b id="roDir">–</b></div>
+  </div>
+</div>
+
 <div class="controls">
-  <label>Movement angle θ: <span id="thetaVal">30°</span>
-    <input type="range" id="theta" min="5" max="150" value="30" step="1">
+  <label>Time t: <span id="timeVal">0.0 s</span> (θ = <span id="thetaVal">5°</span>)
+    <input type="range" id="time" min="0" max="8" value="0" step="0.05">
   </label>
   <label>Weight (cable) [kg]: <span id="massVal">20 kg</span>
     <input type="range" id="mass" min="2" max="60" value="20" step="1">
@@ -27,28 +45,9 @@
 <div class="controls" id="bodyControls"></div>
 <div class="controls" id="pulleyControls"></div>
 
-<div class="stage">
-  <div class="card">
-    <h2>Free-body diagram — forces &amp; levers</h2>
-    <svg id="scene" viewBox="-80 -1000 420 1140"></svg>
-    <div class="legend">
-      <span class="l-cable">cable direction</span>
-      <span class="l-force">force at handle (F)</span>
-      <span class="l-muscle">muscle force (F<sub>muscle</sub>)</span>
-    </div>
-    <div class="readouts">
-      <div class="ro"><span class="lbl">Angle θ</span><b id="roTheta">–</b></div>
-      <div class="ro"><span class="lbl">Cable–bone angle β</span><b id="roBeta">–</b></div>
-      <div class="ro"><span class="lbl">Lever arm r = L·sin β</span><b id="roLever">–</b></div>
-      <div class="ro"><span class="lbl">Torque M = F·r</span><b id="roTorque">–</b></div>
-      <div class="ro"><span class="lbl">Muscle force F<sub>muscle</sub> = M / r<sub>muscle</sub></span><b id="roMuscle">–</b></div>
-      <div class="ro"><span class="lbl">Direction</span><b id="roDir">–</b></div>
-    </div>
-  </div>
-  <div class="card">
-    <h2>Muscle force over the full movement (pull above, push below the zero line)</h2>
-    <canvas id="chart" width="520" height="380"></canvas>
-  </div>
+<div class="card" id="chartCard">
+  <h2>Muscle force over the full movement (pull above, push below the zero line)</h2>
+  <canvas id="chart" width="520" height="380"></canvas>
 </div>
 
 <script>

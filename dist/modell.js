@@ -20,6 +20,13 @@
   let animId = null;
 
   // ---------- Inputs ----------
+  const DUR = 4; // s per direction (up / down); full cycle = 2*DUR
+  function angleAtTime(t) {
+    const cycle = 2 * DUR;
+    const x = ((t % cycle) + cycle) % cycle;
+    const f = ex.thetaMax - ex.thetaMin;
+    return x < DUR ? ex.thetaMin + f * x / DUR : ex.thetaMax - f * (x - DUR) / DUR;
+  }
   function lengths() {
     const len = {};
     ex.body.forEach(b => { len[b.key] = parseFloat($("len-" + b.key).value) / 100; });
@@ -27,8 +34,10 @@
   }
   function state() {
     const len = lengths();
+    const t = parseFloat($("time").value);
     return {
-      theta: parseFloat($("theta").value) * Math.PI / 180,
+      t,
+      theta: angleAtTime(t) * Math.PI / 180,
       mass: parseFloat($("mass").value),          // kg
       F: parseFloat($("mass").value) * G,         // N
       rm: parseFloat($("lenRm").value) / 100,
@@ -231,7 +240,9 @@
   }
 
   function render() {
-    $("thetaVal").textContent = Math.round(parseFloat($("theta").value)) + "°";
+    const { t, theta } = state();
+    $("timeVal").textContent = t.toFixed(2) + " s";
+    $("thetaVal").textContent = Math.round(theta * 180 / Math.PI) + "°";
     $("massVal").textContent = $("mass").value + " kg";
     drawScene();
     drawChart();
@@ -286,32 +297,30 @@
     d.addEventListener("input", syncPulley);
   }
 
-  $("theta").addEventListener("input", () => { stopAnim(); render(); });
+  $("time").addEventListener("input", () => { stopAnim(); render(); });
   $("mass").addEventListener("input", () => { stopAnim(); render(); });
 
   $("play").addEventListener("click", () => {
     if (animId) { stopAnim(); return; }
-    const s = $("theta");
-    s.min = ex.thetaMin; s.max = ex.thetaMax;
+    const s = $("time");
     $("play").textContent = "⏹ Stop";
-    let dir = 1, last = performance.now();
-    const dur = 4000;
+    let last = performance.now();
     function step(now) {
       animId = requestAnimationFrame(step); // schedule first so a render error can't kill the loop
-      const dt = (now - last) / dur * (ex.thetaMax - ex.thetaMin);
+      const dt = (now - last) / 1000; // s
       last = now;
-      let v = parseFloat(s.value) + dir * dt;
-      if (v >= ex.thetaMax) { v = ex.thetaMax; dir = -1; }
-      if (v <= ex.thetaMin) { v = ex.thetaMin; dir = 1; }
-      s.value = v;
+      let t = parseFloat(s.value) + dt;
+      if (t >= 2 * DUR) t -= 2 * DUR; // loop the cycle
+      s.value = t;
       try { render(); } catch (e) { console.error(e); stopAnim(); }
     }
     animId = requestAnimationFrame(step);
   });
 
   // init
-  const s = $("theta");
-  s.min = ex.thetaMin; s.max = ex.thetaMax; s.value = ex.theta0;
+  const s = $("time");
+  s.min = 0; s.max = 2 * DUR; s.step = 0.05;
+  s.value = ex.theta0 !== undefined ? (ex.thetaMax - ex.thetaMin > 0 ? DUR * (ex.theta0 - ex.thetaMin) / (ex.thetaMax - ex.thetaMin) : 0) : 0;
   document.title = ex.label + " — force curve";
   buildInputs();
   render();
