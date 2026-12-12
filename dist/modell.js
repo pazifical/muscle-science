@@ -149,8 +149,14 @@
     // cable + pulley
     arrow(pulley, hand, "#7ee081", 2, "6 5");
     el("circle", { cx: pulley.x, cy: pulley.y, r: 8, fill: "#0f1115", stroke: "#7ee081", "stroke-width": 2 });
-    el("text", { x: pulley.x + 12, y: pulley.y + 4, fill: "#9aa3b2", "font-size": 12 })
-      .textContent = "pulley  x=" + (ex.pulley.x * 100).toFixed(0) + " cm  y=" + (ex.pulley.y * 100).toFixed(0) + " cm";
+    el("text", { x: pulley.x + 12, y: pulley.y + 4, fill: "#9aa3b2", "font-size": 12 }).textContent = "pulley";
+
+    // dashed measurement lines: vertical to the ground (x), horizontal to the right edge (y)
+    const pxCm = (ex.pulley.x * 100).toFixed(0), pyCm = (ex.pulley.y * 100).toFixed(0);
+    el("line", { x1: pulley.x, y1: pulley.y, x2: pulley.x, y2: 0, stroke: "#7ee081", "stroke-width": 1, "stroke-dasharray": "5 5" });
+    el("line", { x1: pulley.x, y1: pulley.y, x2: 340, y2: pulley.y, stroke: "#7ee081", "stroke-width": 1, "stroke-dasharray": "5 5" });
+    el("text", { x: pulley.x + 6, y: -10, fill: "#7ee081", "font-size": 12 }).textContent = "x = " + pxCm + " cm";
+    el("text", { x: 246, y: pulley.y - 6, fill: "#7ee081", "font-size": 12 }).textContent = "y = " + pyCm + " cm";
 
     // moving bone (pivot → hand), optionally tapered
     if (ex.movingTrap) {
