@@ -87,7 +87,19 @@
     for (let i = 0; i < pts.length - 1; i++) {
       const w = chain[i + 1].w || 9;
       const c = chain[i + 1].c || "#e6e9ef";
-      el("line", { x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y, stroke: c, "stroke-width": w, "stroke-linecap": "round" });
+      if (chain[i + 1].torso) {
+        // torso as a filled trapezoid (hip width -> shoulder width)
+        const a = pts[i], b = pts[i + 1];
+        const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const hb = chain[i + 1].torso.bottom / 2, ht = chain[i + 1].torso.top / 2;
+        el("polygon", {
+          points: `${a.x + nx * hb},${a.y + ny * hb} ${a.x - nx * hb},${a.y - ny * hb} ${b.x - nx * ht},${b.y - ny * ht} ${b.x + nx * ht},${b.y + ny * ht}`,
+          fill: c, stroke: "none"
+        });
+      } else {
+        el("line", { x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y, stroke: c, "stroke-width": w, "stroke-linecap": "round" });
+      }
       el("circle", { cx: pts[i + 1].x, cy: pts[i + 1].y, r: Math.max(5, w / 2), fill: "#4da3ff" });
     }
     // foot at the ankle
