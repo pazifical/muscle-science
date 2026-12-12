@@ -108,7 +108,7 @@
     }
     // foot at the ankle
     const ankle = pts[0];
-    el("line", { x1: ankle.x, y1: ankle.y, x2: ankle.x + 0.09 * PX, y2: ankle.y, stroke: "#e6e9ef", "stroke-width": 6, "stroke-linecap": "round" });
+    el("line", { x1: ankle.x, y1: ankle.y, x2: ankle.x + 0.09 * PX, y2: ankle.y, stroke: "#e6e9ef", "stroke-width": 10, "stroke-linecap": "round" });
     // head: filled circle at the head joint, radius ~9 cm
     const head = pts[pts.length - 1];
     el("circle", { cx: head.x, cy: head.y, r: 0.09 * PX, fill: "#e6e9ef" });
