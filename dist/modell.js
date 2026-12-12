@@ -25,10 +25,13 @@
     ex.body.forEach(b => { len[b.key] = parseFloat($("len-" + b.key).value) / 100; });
     return len;
   }
+  function pctToTheta(p) { return ex.thetaMin + p / 100 * (ex.thetaMax - ex.thetaMin); }
   function state() {
     const len = lengths();
+    const pct = parseFloat($("pos").value);
     return {
-      theta: parseFloat($("theta").value) * Math.PI / 180, // movement position
+      pct,                                        // movement position 0..100 %
+      theta: pctToTheta(pct) * Math.PI / 180,
       mass: parseFloat($("mass").value),          // kg
       F: parseFloat($("mass").value) * G,         // N
       rm: parseFloat($("lenRm").value) / 100,
@@ -51,14 +54,14 @@
   }
 
   function mechanics() {
-    const { theta, F, rm, L, len } = state();
+    const { theta, pct, F, rm, L, len } = state();
     const fig = ex.figure(len);
     const t = torqueAt(theta, F, fig, L);
     const M = ex.sign * t.cross;                 // torque (pull positive)
     const lever = Math.abs(t.cross) / F;         // lever arm r = L·sin β
     const beta = Math.asin(Math.min(1, Math.abs(t.cross) / (Math.hypot(t.hand.x - t.joint.x, t.hand.y - t.joint.y) * F)));
     const Fm = M / rm;
-    return { theta, F, mass: F / G, L, rm, fig, hand: t.hand, joint: t.joint, ux: t.ux, uy: t.uy, M, lever, beta, Fm };
+    return { theta, pct, F, mass: F / G, L, rm, fig, hand: t.hand, joint: t.joint, ux: t.ux, uy: t.uy, M, lever, beta, Fm };
   }
 
   // ---------- SVG scene ----------
@@ -180,14 +183,14 @@
     const N = 200, pts = [];
     let maxFm = 1;
     for (let i = 0; i <= N; i++) {
-      const thDeg = ex.thetaMin + (ex.thetaMax - ex.thetaMin) * i / N;
-      const t = torqueAt(thDeg * Math.PI / 180, F, fig, L);
+      const pct = 100 * i / N;
+      const t = torqueAt(pctToTheta(pct) * Math.PI / 180, F, fig, L);
       const fm = ex.sign * t.cross / rm;
-      pts.push({ thDeg, fm });
+      pts.push({ pct, fm });
       maxFm = Math.max(maxFm, Math.abs(fm));
     }
 
-    const xOf = d => padL + (d - ex.thetaMin) / (ex.thetaMax - ex.thetaMin) * iw;
+    const xOf = p => padL + p / 100 * iw;
     const yOf = v => padT + ih / 2 - (v / maxFm) * (ih / 2 - 4);
 
     ctx.clearRect(0, 0, W, H);
@@ -203,24 +206,23 @@
       ctx.fillText(Math.round(v) + " N", padL - 6, y + 4);
     }
     ctx.textAlign = "center";
-    const step = (ex.thetaMax - ex.thetaMin) > 100 ? 30 : 20;
-    for (let d = ex.thetaMin; d <= ex.thetaMax; d += step) ctx.fillText(d + "°", xOf(d), H - padB + 16);
-    ctx.fillText("movement angle θ →", padL + iw / 2, H - 6);
+    for (let p = 0; p <= 100; p += 20) ctx.fillText(p + "%", xOf(p), H - padB + 16);
+    ctx.fillText("movement progress →", padL + iw / 2, H - 6);
 
     ctx.strokeStyle = "#ffb84d"; ctx.lineWidth = 2.5;
     ctx.beginPath();
     pts.forEach((p, i) => {
-      const x = xOf(p.thDeg), y = yOf(p.fm);
+      const x = xOf(p.pct), y = yOf(p.fm);
       i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     });
     ctx.stroke();
-    ctx.lineTo(xOf(ex.thetaMax), yOf(0));
-    ctx.lineTo(xOf(ex.thetaMin), yOf(0));
+    ctx.lineTo(xOf(100), yOf(0));
+    ctx.lineTo(xOf(0), yOf(0));
     ctx.closePath();
     ctx.fillStyle = "rgba(255,184,77,0.08)"; ctx.fill();
 
     const m = mechanics();
-    const mx = xOf(m.theta * 180 / Math.PI), my = yOf(m.Fm);
+    const mx = xOf(m.pct), my = yOf(m.Fm);
     ctx.strokeStyle = "#4da3ff"; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(mx, padT); ctx.lineTo(mx, padT + ih); ctx.stroke();
     ctx.setLineDash([]);
@@ -231,7 +233,9 @@
   }
 
   function render() {
-    $("thetaVal").textContent = Math.round(parseFloat($("theta").value)) + "°";
+    const { pct, theta } = state();
+    $("posVal").textContent = Math.round(pct) + "%";
+    $("thetaVal").textContent = Math.round(theta * 180 / Math.PI) + "°";
     $("massVal").textContent = $("mass").value + " kg";
     drawScene();
     drawChart();
@@ -286,22 +290,22 @@
     d.addEventListener("input", syncPulley);
   }
 
-  $("theta").addEventListener("input", () => { stopAnim(); render(); });
+  $("pos").addEventListener("input", () => { stopAnim(); render(); });
   $("mass").addEventListener("input", () => { stopAnim(); render(); });
 
   $("play").addEventListener("click", () => {
     if (animId) { stopAnim(); return; }
-    const s = $("theta");
+    const s = $("pos");
     $("play").textContent = "⏹ Stop";
     let dir = 1, last = performance.now();
-    const dur = 4000; // ms for one full sweep
+    const dur = 4000; // ms for one full sweep 0..100 %
     function step(now) {
       animId = requestAnimationFrame(step); // schedule first so a render error can't kill the loop
-      const dt = (now - last) / dur * (ex.thetaMax - ex.thetaMin);
+      const dt = (now - last) / dur * 100;
       last = now;
       let v = parseFloat(s.value) + dir * dt;
-      if (v >= ex.thetaMax) { v = ex.thetaMax; dir = -1; }
-      if (v <= ex.thetaMin) { v = ex.thetaMin; dir = 1; }
+      if (v >= 100) { v = 100; dir = -1; }
+      if (v <= 0) { v = 0; dir = 1; }
       s.value = v;
       try { render(); } catch (e) { console.error(e); stopAnim(); }
     }
@@ -309,8 +313,8 @@
   });
 
   // init
-  const s = $("theta");
-  s.min = ex.thetaMin; s.max = ex.thetaMax; s.value = ex.theta0;
+  const s = $("pos");
+  s.min = 0; s.max = 100; s.value = (ex.theta0 - ex.thetaMin) / (ex.thetaMax - ex.thetaMin) * 100;
   document.title = ex.label + " — force curve";
   buildInputs();
   render();
